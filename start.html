@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amor en Páginas · Inicio</title>
+
+    <style>
+      :root {
+        --bg: #0e0e0e;
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+        --border: rgba(255, 255, 255, 0.18);
+        --borderHover: rgba(255, 255, 255, 0.28);
+        --btnBg: rgba(255, 255, 255, 0.06);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .overlay {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+      }
+
+      .card {
+        width: min(640px, 100%);
+        text-align: center;
+        padding: 42px 26px;
+      }
+
+      .title {
+        font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+        letter-spacing: 0.3px;
+        font-size: clamp(28px, 4.5vw, 44px);
+        line-height: 1.12;
+        margin: 0 0 14px 0;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: in 520ms var(--ease) forwards;
+        animation-delay: 120ms;
+      }
+
+      .subtitle {
+        margin: 0 auto 26px auto;
+        max-width: 44ch;
+        font-size: clamp(14px, 2.2vw, 18px);
+        line-height: 1.5;
+        color: var(--muted);
+        opacity: 0;
+        transform: translateY(10px);
+        animation: in 520ms var(--ease) forwards;
+        animation-delay: 320ms;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--btnBg);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+
+        opacity: 0;
+        transform: translateY(12px);
+        animation: in 520ms var(--ease) forwards;
+        animation-delay: 560ms;
+
+        transition:
+          transform 180ms var(--ease),
+          border-color 180ms var(--ease),
+          background 180ms var(--ease),
+          opacity 120ms var(--ease);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--borderHover);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+        opacity: 0.92;
+      }
+
+      .brand {
+        margin-top: 22px;
+        font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+        font-size: 13px;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+        opacity: 0;
+        transform: translateY(10px);
+        animation: in 520ms var(--ease) forwards;
+        animation-delay: 720ms;
+      }
+
+      /* Salida cinematográfica */
+      .fade-out {
+        animation: out 420ms var(--ease) forwards;
+      }
+
+      @keyframes in {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes out {
+        to {
+          opacity: 0;
+          filter: blur(2px);
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="overlay" id="overlay">
+      <section class="card" aria-label="Inicio Amor en Páginas">
+        <h1 class="title">Hay una historia esperándote.</h1>
+        <p class="subtitle">
+          Fue creada especialmente para este momento.<br />
+          Cuando quieras… podés descubrirla.
+        </p>
+
+        <button class="btn" id="openBtn" type="button">
+          Abrir mi historia
+        </button>
+
+        <div class="brand">Amor en Páginas</div>
+      </section>
+    </main>
+
+    <script>
+      /**
+       * CONFIG:
+       * 1) Pegá acá la URL real de la landing final (la historia).
+       * 2) Opcional: también podés pasar ?to=URL_ENCODEADA en el link del QR
+       *    Ej: https://tudominio.com/start.html?to=https%3A%2F%2Ftudominio.com%2Fhistoria%2Fmarina
+       */
+      const DEFAULT_TARGET_URL = "https://TU-DOMINIO.com/landing-final"; // <-- CAMBIAR
+
+      function getTargetUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const to = params.get("to");
+        if (to) return to;
+        return DEFAULT_TARGET_URL;
+      }
+
+      const overlay = document.getElementById("overlay");
+      const openBtn = document.getElementById("openBtn");
+
+      openBtn.addEventListener("click", () => {
+        const targetUrl = getTargetUrl();
+
+        // Salida cinematográfica
+        overlay.classList.add("fade-out");
+
+        // Redirigir al terminar el fade-out
+        window.setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 420);
+      });
+    </script>
+  </body>
+</html>
