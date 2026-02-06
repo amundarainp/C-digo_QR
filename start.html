@@ -7,13 +7,23 @@
 
     <style>
       :root {
+        /* Base AEP (cine) */
         --bg: #0e0e0e;
         --text: rgba(255, 255, 255, 0.92);
         --muted: rgba(255, 255, 255, 0.72);
-        --border: rgba(255, 255, 255, 0.18);
-        --borderHover: rgba(255, 255, 255, 0.28);
+
+        /* Champagne / oro apagado (acento premium) */
+        --gold: rgba(210, 170, 90, 0.95);
+        --goldSoft: rgba(210, 170, 90, 0.22);
+        --border: rgba(255, 255, 255, 0.16);
+        --borderHover: rgba(255, 255, 255, 0.26);
+
         --btnBg: rgba(255, 255, 255, 0.06);
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+        /* Marca (watermark) */
+        --wmOpacity: 0.055; /* súper sutil */
+        --wmSize: min(520px, 70vw);
       }
 
       * {
@@ -25,6 +35,8 @@
       }
       body {
         margin: 0;
+        background: var(--bg);
+        color: var(--text);
         font-family:
           ui-sans-serif,
           system-ui,
@@ -32,11 +44,62 @@
           Segoe UI,
           Roboto,
           Helvetica,
-          Arial,
-          "Apple Color Emoji",
-          "Segoe UI Emoji";
-        background: var(--bg);
-        color: var(--text);
+          Arial;
+        overflow-x: hidden;
+      }
+
+      /* Fondo cinematográfico + “papel” ultra leve */
+      .bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            1200px 700px at 50% 10%,
+            rgba(210, 170, 90, 0.08),
+            transparent 55%
+          ),
+          radial-gradient(
+            900px 600px at 20% 80%,
+            rgba(255, 255, 255, 0.04),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 500px at 85% 75%,
+            rgba(210, 170, 90, 0.05),
+            transparent 60%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.03),
+            transparent 30%,
+            rgba(0, 0, 0, 0.12)
+          );
+        opacity: 0.85;
+      }
+
+      /* Watermark (isotipo AEP) */
+      .wm {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transform: translateY(6px);
+        animation: in 520ms var(--ease) forwards;
+        animation-delay: 140ms;
+      }
+      .wm::before {
+        content: "";
+        width: var(--wmSize);
+        height: var(--wmSize);
+        background-image: url("assets/aep-icon.png"); /* <- poné acá tu isotipo (PNG con fondo transparente) */
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        opacity: var(--wmOpacity);
+        filter: blur(0.1px);
       }
 
       .overlay {
@@ -45,18 +108,20 @@
         align-items: center;
         justify-content: center;
         padding: 28px;
+        position: relative;
+        z-index: 2;
       }
 
       .card {
-        width: min(640px, 100%);
+        width: min(680px, 100%);
         text-align: center;
-        padding: 42px 26px;
+        padding: 46px 26px 40px;
       }
 
       .title {
         font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
-        letter-spacing: 0.3px;
-        font-size: clamp(28px, 4.5vw, 44px);
+        letter-spacing: 0.2px;
+        font-size: clamp(30px, 4.8vw, 46px);
         line-height: 1.12;
         margin: 0 0 14px 0;
         opacity: 0;
@@ -67,9 +132,9 @@
 
       .subtitle {
         margin: 0 auto 26px auto;
-        max-width: 44ch;
+        max-width: 46ch;
         font-size: clamp(14px, 2.2vw, 18px);
-        line-height: 1.5;
+        line-height: 1.55;
         color: var(--muted);
         opacity: 0;
         transform: translateY(10px);
@@ -77,22 +142,31 @@
         animation-delay: 320ms;
       }
 
+      /* Botón AEP (oro apagado, sin gritar) */
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        padding: 14px 18px;
+        padding: 14px 20px;
         border-radius: 999px;
         border: 1px solid var(--border);
-        background: var(--btnBg);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.045)
+        );
         color: var(--text);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 0.2px;
         cursor: pointer;
         user-select: none;
         -webkit-tap-highlight-color: transparent;
+
+        box-shadow:
+          0 0 0 1px rgba(210, 170, 90, 0.1) inset,
+          0 10px 30px rgba(0, 0, 0, 0.35);
 
         opacity: 0;
         transform: translateY(12px);
@@ -102,14 +176,16 @@
         transition:
           transform 180ms var(--ease),
           border-color 180ms var(--ease),
-          background 180ms var(--ease),
+          box-shadow 180ms var(--ease),
           opacity 120ms var(--ease);
       }
 
       .btn:hover {
         transform: translateY(-1px);
         border-color: var(--borderHover);
-        background: rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 0 0 1px rgba(210, 170, 90, 0.18) inset,
+          0 12px 34px rgba(0, 0, 0, 0.42);
       }
 
       .btn:active {
@@ -117,17 +193,29 @@
         opacity: 0.92;
       }
 
+      /* Firma AEP: presente pero boutique */
       .brand {
-        margin-top: 22px;
-        font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
-        font-size: 13px;
-        letter-spacing: 2.2px;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.55);
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
         opacity: 0;
         transform: translateY(10px);
         animation: in 520ms var(--ease) forwards;
         animation-delay: 720ms;
+      }
+      .brand img {
+        width: 22px;
+        height: 22px;
+        opacity: 0.65;
+      }
+      .brand span {
+        font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+        font-size: 13px;
+        letter-spacing: 2.1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.58);
       }
 
       /* Salida cinematográfica */
@@ -149,40 +237,69 @@
           transform: translateY(0);
         }
       }
+
+      /* Pequeño detalle editorial bajo el texto (súper fino) */
+      .divider {
+        width: 140px;
+        height: 1px;
+        margin: 18px auto 22px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--goldSoft),
+          transparent
+        );
+        opacity: 0.9;
+        border-radius: 99px;
+
+        opacity: 0;
+        transform: translateY(10px);
+        animation: in 520ms var(--ease) forwards;
+        animation-delay: 440ms;
+      }
     </style>
   </head>
 
   <body>
+    <!-- Fondo AEP -->
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wm" aria-hidden="true"></div>
+
     <main class="overlay" id="overlay">
       <section class="card" aria-label="Inicio Amor en Páginas">
         <h1 class="title">Hay una historia esperándote.</h1>
+
         <p class="subtitle">
           Fue creada especialmente para este momento.<br />
           Cuando quieras… podés descubrirla.
         </p>
 
+        <div class="divider" aria-hidden="true"></div>
+
         <button class="btn" id="openBtn" type="button">
           Abrir mi historia
         </button>
 
-        <div class="brand">Amor en Páginas</div>
+        <div class="brand" aria-label="Marca Amor en Páginas">
+          <img src="assets/aep-icon.png" alt="" />
+          <span>Amor en Páginas</span>
+        </div>
       </section>
     </main>
 
     <script>
       /**
-       * CONFIG:
-       * 1) Pegá acá la URL real de la landing final (la historia).
-       * 2) Opcional: también podés pasar ?to=URL_ENCODEADA en el link del QR
-       *    Ej: https://tudominio.com/start.html?to=https%3A%2F%2Ftudominio.com%2Fhistoria%2Fmarina
+       * QR => start.html?to=URL_ENCODEADA
+       * Ej:
+       * https://tudominio.com/start.html?to=https%3A%2F%2Ftudominio.com%2Fhistoria%2Fmarina
        */
-      const DEFAULT_TARGET_PATH = "/landing-final";
+      const DEFAULT_TARGET_URL = "https://TU-DOMINIO.com/landing-final"; // <- por si no viene ?to=
 
       function getTargetUrl() {
         const params = new URLSearchParams(window.location.search);
         const to = params.get("to");
         if (to) return to;
-        return `${window.location.origin}${DEFAULT_TARGET_PATH}`;
+        return DEFAULT_TARGET_URL;
       }
 
       const overlay = document.getElementById("overlay");
@@ -191,10 +308,10 @@
       openBtn.addEventListener("click", () => {
         const targetUrl = getTargetUrl();
 
-        // Salida cinematográfica
+        // salida cinematográfica
         overlay.classList.add("fade-out");
 
-        // Redirigir al terminar el fade-out
+        // redirección al terminar fade-out
         window.setTimeout(() => {
           window.location.href = targetUrl;
         }, 420);
