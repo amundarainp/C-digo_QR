@@ -176,13 +176,13 @@
        * 2) Opcional: también podés pasar ?to=URL_ENCODEADA en el link del QR
        *    Ej: https://tudominio.com/start.html?to=https%3A%2F%2Ftudominio.com%2Fhistoria%2Fmarina
        */
-      const DEFAULT_TARGET_URL = "https://TU-DOMINIO.com/landing-final"; // <-- CAMBIAR
+      const DEFAULT_TARGET_PATH = "/landing-final";
 
       function getTargetUrl() {
         const params = new URLSearchParams(window.location.search);
         const to = params.get("to");
         if (to) return to;
-        return DEFAULT_TARGET_URL;
+        return `${window.location.origin}${DEFAULT_TARGET_PATH}`;
       }
 
       const overlay = document.getElementById("overlay");
